@@ -62,7 +62,7 @@ H1 is used to find a starting probe position in the table, and H2 is used as met
   (let ((names (mapcar #'first definitions)))
     `(labels ,definitions
        (declare (inline ,@names)
-                (sb-int:truly-dynamic-extent
+                (dynamic-extent
                  ,@(loop for name in names collect `#',name)))
        ,@body)))
 
